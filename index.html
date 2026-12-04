@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College Digital Records</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>📁 College Digital Records</h1>
+  <p>Group 1 – Case 7: Organizing a College's Digital Records</p>
+</header>
+
+<main>
+
+  <div class="card">
+    <h3>Add New Record</h3>
+    <input id="name" type="text" placeholder="Student name">
+    <input id="studentId" type="text" placeholder="Student ID">
+    <select id="folder">
+      <option>Enrollment</option>
+      <option>Grades</option>
+      <option>Attendance</option>
+    </select>
+    <input id="notes" type="text" placeholder="Notes (e.g. BSIS 1D)">
+    <button onclick="saveRecord()">Save Record</button>
+  </div>
+
+  <div class="card">
+    <h3>Digital Folders</h3>
+
+    <div class="tabs">
+      <button onclick="showFolder('All')">All</button>
+      <button onclick="showFolder('Enrollment')">Enrollment</button>
+      <button onclick="showFolder('Grades')">Grades</button>
+      <button onclick="showFolder('Attendance')">Attendance</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Name</th><th>ID</th><th>Folder</th><th>Notes</th><th></th></tr>
+      </thead>
+      <tbody id="list"></tbody>
+    </table>
+  </div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
