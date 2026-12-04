@@ -1,0 +1,37 @@
+* { box-sizing: border-box; font-family: Segoe UI, Arial, sans-serif; }
+
+body { margin: 0; background: whitesmoke; color: darkslategray; }
+
+header { background: navy; color: white; padding: 20px; text-align: center; }
+
+main { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px lightgray;
+  margin-bottom: 20px;
+}
+
+input, select, button {
+  padding: 10px;
+  margin: 5px 0;
+  width: 100%;
+  border: 1px solid lightgray;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button { background: royalblue; color: white; border: none; cursor: pointer; }
+button:hover { background: mediumblue; }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.tabs button { width: auto; background: gainsboro; color: darkslategray; }
+.tabs button.active { background: royalblue; color: white; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; border-bottom: 1px solid gainsboro; text-align: left; }
+th { background: ghostwhite; }
+
+.delete { background: crimson; width: auto; padding: 6px 10px; }
