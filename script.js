@@ -1,142 +1,85 @@
-// LOAD RECORDS
 let records = [];
+let currentFolder = "All";
+let storageOK = true;
 
 try {
-    records = JSON.parse(localStorage.getItem("records")) || [];
-} catch (error) {
-    records = [];
+  records = JSON.parse(localStorage.getItem("records")) || [];
+} catch (e) {
+  storageOK = false;
+  records = [];
 }
 
-// CURRENT FOLDER
-let currentFolder = "All";
-
-// SAVE RECORD
-function saveRecord() {
-
-    let name = document.getElementById("name").value.trim();
-    let id = document.getElementById("studentId").value.trim();
-    let folder = document.getElementById("folder").value;
-    let notes = document.getElementById("notes").value.trim();
-
-    if (name === "" || id === "") {
-        alert("Please enter name and ID");
-        return;
-    }
-
-    // ADD RECORD
-    records.push({
-        name: name,
-        id: id,
-        folder: folder,
-        notes: notes
-    });
-
-    // SAVE TO LOCAL STORAGE
+function persist() {
+  try {
     localStorage.setItem("records", JSON.stringify(records));
-
-    // CLEAR INPUTS
-    document.getElementById("name").value = "";
-    document.getElementById("studentId").value = "";
-    document.getElementById("notes").value = "";
-
-    alert("Record saved successfully!");
-
-    showRecords();
+  } catch (e) {
+    storageOK = false;
+    alert("Browser storage is blocked. Records will disappear when you refresh. Try Chrome or Safari.");
+  }
 }
 
-// DELETE RECORD
+function esc(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function saveRecord() {
+  let name = document.getElementById("name").value.trim();
+  let id = document.getElementById("studentId").value.trim();
+  let folder = document.getElementById("folder").value;
+  let notes = document.getElementById("notes").value.trim();
+
+  if (name === "" || id === "") {
+    alert("Please enter name and ID");
+    return;
+  }
+
+  records.push({ name: name, id: id, folder: folder, notes: notes });
+  persist();
+
+  document.getElementById("name").value = "";
+  document.getElementById("studentId").value = "";
+  document.getElementById("notes").value = "";
+
+  showRecords();
+}
+
 function deleteRecord(index) {
-
-    if (confirm("Are you sure you want to delete this record?")) {
-
-        records.splice(index, 1);
-
-        localStorage.setItem("records", JSON.stringify(records));
-
-        showRecords();
-    }
+  records.splice(index, 1);
+  persist();
+  showRecords();
 }
 
-// SELECT FOLDER
 function showFolder(folderName) {
-
-    currentFolder = folderName;
-
-    showRecords();
+  currentFolder = folderName;
+  showRecords();
 }
 
-// DISPLAY RECORDS
 function showRecords() {
+  let rows = "";
 
-    let list = document.getElementById("list");
-
-    if (!list) return;
-
-    list.innerHTML = "";
-
-    for (let i = 0; i < records.length; i++) {
-
-        let r = records[i];
-
-        if (currentFolder === "All" || r.folder === currentFolder) {
-
-            let row = document.createElement("tr");
-
-            let values = [
-                r.name,
-                r.id,
-                r.folder,
-                r.notes
-            ];
-
-            values.forEach(function(value) {
-
-                let cell = document.createElement("td");
-
-                cell.textContent = value;
-
-                row.appendChild(cell);
-
-            });
-
-            let actionCell = document.createElement("td");
-
-            let button = document.createElement("button");
-
-            button.textContent = "Delete";
-            button.className = "delete";
-            button.type = "button";
-
-            button.onclick = function() {
-                deleteRecord(i);
-            };
-
-            actionCell.appendChild(button);
-
-            row.appendChild(actionCell);
-
-            list.appendChild(row);
-        }
+  for (let i = 0; i < records.length; i++) {
+    let r = records[i];
+    if (currentFolder === "All" || r.folder === currentFolder) {
+      rows += "<tr>" +
+        "<td>" + esc(r.name) + "</td>" +
+        "<td>" + esc(r.id) + "</td>" +
+        "<td>" + esc(r.folder) + "</td>" +
+        "<td>" + esc(r.notes) + "</td>" +
+        "<td><button class='delete' onclick='deleteRecord(" + i + ")'>Delete</button></td>" +
+        "</tr>";
     }
+  }
 
-    // HIGHLIGHT SELECTED FOLDER
-    let tabs = document.querySelectorAll(".tabs button");
+  document.getElementById("list").innerHTML = rows;
 
-    tabs.forEach(function(tab) {
-
-        if (tab.textContent.trim() === currentFolder) {
-            tab.classList.add("active");
-        } else {
-            tab.classList.remove("active");
-        }
-
-    });
-
+  let tabs = document.querySelectorAll(".tabs button");
+  for (let t = 0; t < tabs.length; t++) {
+    tabs[t].classList.toggle("active", tabs[t].textContent === currentFolder);
+  }
 }
 
-// LOAD AFTER HTML IS READY
-document.addEventListener("DOMContentLoaded", function() {
-
-    showRecords();
-
-});
+showRecords();
